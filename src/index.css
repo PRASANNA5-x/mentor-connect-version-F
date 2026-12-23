@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   1. Design Tokens — Warm Paper, Crisp Ink, Forest-Teal Accent
+   ========================================================================== */
+@layer base {
+  :root {
+    --background: 45 20% 96%;
+    --foreground: 240 6% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 10%;
+
+    /* Deep Forest Teal (#0D5C54) */
+    --primary: 174 75% 21%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 12% 92%;
+    --secondary-foreground: 240 6% 14%;
+
+    --muted: 40 10% 92%;
+    --muted-foreground: 240 4% 42%;
+
+    /* Warm Rust / Amber (#B45309) */
+    --accent: 28 84% 37%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 68% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 158 58% 32%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 88% 48%;
+    --warning-foreground: 240 6% 10%;
+
+    --mentor: 215 58% 32%;
+    --mentor-foreground: 0 0% 100%;
+
+    --nashik: 174 75% 21%;
+    --nashik-foreground: 0 0% 100%;
+    --nashik-warm: 28 84% 37%;
+    --nashik-earth: 240 6% 10%;
+
+    --border: 240 6% 88%;
+    --input: 240 6% 84%;
+    --ring: 174 75% 21%;
+
+    --radius: 0.5rem;
+
+    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+    --shadow-elevated: 0 8px 20px -6px rgba(24, 24, 27, 0.08);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 6% 10%;
+    --sidebar-primary: 174 75% 21%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 12% 93%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 240 6% 88%;
+    --sidebar-ring: 174 75% 21%;
+  }
+
+  .dark {
+    --background: 240 6% 9%;
+    --foreground: 45 15% 95%;
+    --card: 240 6% 12%;
+    --card-foreground: 45 15% 95%;
+    --popover: 240 6% 12%;
+    --popover-foreground: 45 15% 95%;
+    --primary: 172 60% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 17%;
+    --secondary-foreground: 45 15% 95%;
+    --muted: 240 5% 17%;
+    --muted-foreground: 240 5% 64%;
+    --accent: 32 85% 50%;
+    --accent-foreground: 240 6% 10%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5% 20%;
+    --input: 240 5% 22%;
+    --ring: 172 60% 38%;
+    --sidebar-background: 240 6% 11%;
+    --sidebar-foreground: 45 15% 95%;
+    --sidebar-primary: 172 60% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 17%;
+    --sidebar-accent-foreground: 45 15% 95%;
+    --sidebar-border: 240 5% 20%;
+    --sidebar-ring: 172 60% 38%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-editorial {
+    font-family: 'Newsreader', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* ==========================================================================
+   2. Reusable Surface & Control Primitives
+   ========================================================================== */
+@layer components {
+  .surface-card {
+    @apply bg-card border border-border rounded-lg;
+    box-shadow: var(--shadow-card);
+  }
+
+  .surface-elevated {
+    @apply bg-card border border-border rounded-xl;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .page-shell {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8;
+  }
+
+  .btn-base {
+    @apply h-10 px-4 rounded-md text-sm font-medium transition-colors duration-150 inline-flex items-center justify-center whitespace-nowrap gap-2 cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply btn-base bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-outline {
+    @apply btn-base border border-border bg-card text-foreground hover:bg-secondary/70 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply btn-base text-muted-foreground hover:text-foreground hover:bg-secondary/70;
+  }
+
+  .btn-destructive {
+    @apply btn-base border border-destructive/25 text-destructive hover:bg-destructive/10;
+  }
+}
+
+/* ==========================================================================
+   3. Utilities
+   ========================================================================== */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
